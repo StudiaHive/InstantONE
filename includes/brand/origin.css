@@ -1,0 +1,4 @@
+/* InstantONE: hidden attribution, shown only on hover/focus/tap of the copyright sign */
+.ione-origin{position:relative;cursor:default;outline:none}
+.ione-origin::after{content:attr(data-origin);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;background:rgba(20,27,42,.92);color:#fff;font:normal 11px/1.4 Arial,sans-serif;letter-spacing:0;text-transform:none;padding:3px 8px;border-radius:6px;opacity:0;visibility:hidden;transition:opacity .15s ease;pointer-events:none;z-index:1050}
+.ione-origin:hover::after,.ione-origin:focus::after,.ione-origin.is-open::after{opacity:1;visibility:visible}
