@@ -96,6 +96,7 @@ class postPage {
         $ids = self::getThreadPostIds($thread_id);
 
         $post_num = array_search($post_id, $ids);
+        if ($post_num === false) { return 1; }
 
         return ceil($post_num / $perpage);
 

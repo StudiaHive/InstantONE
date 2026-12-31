@@ -390,6 +390,8 @@ class cms_model_forum{
 
         }
 
+        $nested_forums = array();
+
         if($forums){
 
             $forums = translations::process(cmsConfig::getConfig('lang'), 'forum_forums', $forums);
@@ -655,24 +657,30 @@ class cms_model_forum{
 
         // Получаем последний пост темы
         $last_post = $this->inDB->get_fields('cms_forum_posts', "thread_id = '{$post['thread_id']}'", '*', 'pubdate DESC');
-        // Если он этого же автора и прошло не более 20 минут, склеиваем, иначе просто добавляем
-        $minutes_passed = round((time() - strtotime((string)$last_post['pubdate']))/60);
-        if($last_post['user_id'] == $post['user_id'] && $minutes_passed < 20){
+        if ($last_post) {
+            // Если он этого же автора и прошло не более 20 минут, склеиваем, иначе просто добавляем
+            $minutes_passed = round((time() - strtotime((string)$last_post['pubdate'])) / 60);
+            if ($last_post['user_id'] == $post['user_id'] && $minutes_passed < 20) {
 
-            global $_LANG;
+                global $_LANG;
 
-            $u_post['content']      = $this->inDB->escape_string($last_post['content']."\r\n".$post['content']);
-            $u_post['content_html'] = $this->inDB->escape_string($last_post['content_html'].'<em class="added_later">'.
-                                        $_LANG['ADDED_LATER'].
-                                        ($minutes_passed ?
-                                        cmsCore::spellCount($minutes_passed, $_LANG['MINUTU1'], $_LANG['MINUTE2'], $_LANG['MINUTE10']) :
-                                        $_LANG['FEW_SECONDS']).
-                                        '</em>'.$post['content_html']);
+                $sep_html = '<em class="added_later">' .
+                            $_LANG['ADDED_LATER'] .
+                            ($minutes_passed ?
+                                cmsCore::spellCount($minutes_passed, $_LANG['MINUTU1'], $_LANG['MINUTE2'], $_LANG['MINUTE10']) :
+                                $_LANG['FEW_SECONDS']) .
+                            '</em>';
 
-            $this->updatePost($u_post, $last_post['id']);
+                // $post['content'] и $post['content_html'] уже экранированы вызывающим кодом;
+                // повторный escape_string() вызвал бы stripcslashes() и исказил текст.
+                $u_post['content']      = $this->inDB->escape_string($last_post['content'] . "\r\n") . $post['content'];
+                $u_post['content_html'] = $this->inDB->escape_string($last_post['content_html'] . $sep_html) . $post['content_html'];
 
-            return $last_post['id'];
+                $this->updatePost($u_post, $last_post['id']);
 
+                return $last_post['id'];
+
+            }
         }
 
         $post_id = $this->inDB->insert('cms_forum_posts', cmsCore::callEvent('ADD_FORUM_POST', $post));
