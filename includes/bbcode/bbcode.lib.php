@@ -1050,21 +1050,26 @@ class bbcode {
     // Функция - обработчик тега [code]
     function code_2html($elem) {
         global $_LANG;
-        $lang = $elem['attrib']['code'];
+        $lang = isset($elem['attrib']['code']) ? $elem['attrib']['code'] : '';
         if(!$lang){ $lang = 'php'; }
 
+        $code_label = (is_array($_LANG) && isset($_LANG['CODE'])) ? $_LANG['CODE'] : 'CODE';
         $str  = '<div class="bb_tag_code">';
-        $str .= '<strong>'.$_LANG['CODE'].' '.mb_strtoupper($this->cleanAttrValue($lang)).':</strong><br/>';
+        $str .= '<strong>'.$code_label.' '.mb_strtoupper($this->cleanAttrValue($lang)).':</strong><br/>';
 
         cmsCore::includeFile('includes/geshi/geshi.php');
 
-        foreach ($elem['val'] as $item) {
-            if ('item'==$item['type']) { continue; }
-            $item['str'] = str_replace('&#8217;', "'", $item['str']);
-            $item['str'] = str_replace('’', "'", $item['str']);
+        $code_text = '';
+        if (!empty($elem['val']) && is_array($elem['val'])) {
+            foreach ($elem['val'] as $item) {
+                if (!isset($item['type']) || 'item'==$item['type']) { continue; }
+                $chunk = isset($item['str']) ? (string)$item['str'] : '';
+                $chunk = str_replace('&#8217;', "'", $chunk);
+                $code_text = str_replace('’', "'", $chunk);
+            }
         }
 
-        $geshi = new GeSHi($item['str'], $lang);
+        $geshi = new GeSHi($code_text, $lang);
         $geshi->enable_line_numbers(GESHI_NORMAL_LINE_NUMBERS);
 
         $str .= $geshi->parse_code();
@@ -1280,7 +1285,8 @@ class bbcode {
         }
         if (!$is_http) { $href = 'http://'.$href; }
 
-        if (strstr($href, $_SERVER['HTTP_HOST']) || substr($href,0,1)=='/'){
+        $http_host = !empty($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '';
+        if (($http_host !== '' && strstr($href, $http_host)) || substr($href,0,1)=='/'){
             $url = $href;
             $local = true;
         } else {

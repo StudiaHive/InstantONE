@@ -36,13 +36,13 @@
                          );
 
         $routes[] = array(
-                            '_uri'  => '/^comments\/by_user_([a-zA-z0-9\.]+)$/i',
+                            '_uri'  => '/^comments\/by_user_([a-zA-Z0-9\.]+)$/i',
                             'do'    => 'view',
                             1       => 'login'
                          );
 
         $routes[] = array(
-                            '_uri'      => '/^comments\/by_user_([a-zA-z0-9\.]+)\/page\-([0-9]+)$/i',
+                            '_uri'      => '/^comments\/by_user_([a-zA-Z0-9\.]+)\/page\-([0-9]+)$/i',
                             'do'        => 'view',
                             1           => 'login',
                             2           => 'page'
