@@ -24,7 +24,7 @@
                          );
 
         $routes[] = array(
-                            '_uri'  => '/^forum\/([a-zA-z0-9\.]+)_activity.html$/i',
+                            '_uri'  => '/^forum\/([a-zA-Z0-9\.]+)_activity.html$/i',
                             'do'    => 'user_activity',
                             1       => 'login'
                          );
@@ -155,7 +155,7 @@
                          );
 
         $routes[] = array(
-                            '_uri'  => '/^forum\/reply([0-9]+).html$/i',
+                            '_uri'  => '/^forum\/reply([0-9]+)(?:\-[0-9]+)?\.html$/i',
                             'do'    => 'newpost',
                             1       => 'id'
                          );

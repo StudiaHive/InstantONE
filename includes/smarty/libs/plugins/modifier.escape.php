@@ -72,8 +72,8 @@ function smarty_modifier_escape($string, $esc_type = 'html', $char_set = null, $
                     }
                 }
 
-                // htmlentities() won't convert everything, so use mb_convert_encoding
-                return mb_convert_encoding($string, 'HTML-ENTITIES', $char_set);
+                // htmlentities() won't convert everything; avoid deprecated HTML-ENTITIES in PHP 8.2+
+                return mb_encode_numericentity($string, array(0x80, 0x10FFFF, 0, 0x1FFFFF), $char_set);
             }
 
             // no MBString fallback

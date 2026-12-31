@@ -149,7 +149,7 @@
                          );
 
         $routes[] = array(
-                            '_uri'  => '/^users\/([a-zA-z0-9\.]+)\/photos\/(public|private)([0-9]+).html$/i',
+                            '_uri'  => '/^users\/([a-zA-Z0-9\.]+)\/photos\/(public|private)([0-9]+).html$/i',
                             'do'    => 'photos',
                             'pdo'   => 'viewalbum',
                             1       => 'login',
@@ -158,7 +158,7 @@
                          );
 
         $routes[] = array(
-                            '_uri'  => '/^users\/([a-zA-z0-9\.]+)\/photos\/(public|private)([0-9]+)\-([0-9]+)\.html$/i',
+                            '_uri'  => '/^users\/([a-zA-Z0-9\.]+)\/photos\/(public|private)([0-9]+)\-([0-9]+)\.html$/i',
                             'do'    => 'photos',
                             'pdo'   => 'viewalbum',
                             1       => 'login',
@@ -168,13 +168,13 @@
                          );
 
         $routes[] = array(
-                            '_uri'  => '/^users\/([a-zA-z0-9\.]+)\/photos\/submit$/i',
+                            '_uri'  => '/^users\/([a-zA-Z0-9\.]+)\/photos\/submit$/i',
                             'do'    => 'photos',
                             'pdo'   => 'submitphotos',
                             1       => 'login'
                          );
 		$routes[] = array(
-                            '_uri'  => '/^users\/([a-zA-z0-9\.]+)\/photos\/submit\-edit$/i',
+                            '_uri'  => '/^users\/([a-zA-Z0-9\.]+)\/photos\/submit\-edit$/i',
                             'do'    => 'photos',
                             'pdo'   => 'submitphotos',
                             1       => 'login',
@@ -449,7 +449,7 @@
                          );
 
         $routes[] = array(
-                            '_uri'  => '/^users\/([a-zA-z0-9\.]+)$/i',
+                            '_uri'  => '/^users\/([a-zA-Z0-9\.]+)$/i',
                             'do'    => 'profile',
                             1       => 'login'
                          );

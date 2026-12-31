@@ -35,6 +35,7 @@ function forum(){
 	$id	  = cmsCore::request('id', 'int', 0);
 	$do   = $inCore->do;
 	$page = cmsCore::request('page', 'int', 1);
+    $is_forum_moder = false;
 
     $inPage->addHeadJS('components/forum/js/common.js');
     $inPage->addHeadJsLang(array('CONFIRM_DELETE_POLL','CONFIRM_DEL_POST','CONFIRM_DEL_THREAD','MOVE_THREAD','MOVE_POST','RENAME_THREAD','CONFIRM_DELETE_FILE','SELECT_NEW_FILE_UPLOAD','SELECT_TEXT_QUOTE','CONFIRM_DELETE_ALL_USER_POSTS'));
@@ -237,6 +238,8 @@ if (in_array($do, array('newthread','newpost','editpost'))){
     $thread_poll   = array();
     // применяется при редактировании поста
     $is_allow_attach = true;
+    $last_post     = array('content' => '');
+    $thread        = array();
 
     // ограничение по карме
     if(in_array($do, array('newthread','newpost'))){
@@ -289,7 +292,7 @@ if (in_array($do, array('newthread','newpost','editpost'))){
         $thread = cmsUser::sessionGet('thread');
         if($thread) { cmsUser::sessionDel('thread'); }
 
-        $last_post['content'] = cmsUser::sessionGet('post_content');
+        $last_post['content'] = (string)cmsUser::sessionGet('post_content');
         if($last_post['content']) { cmsUser::sessionDel('post_content'); }
 
     }
@@ -396,13 +399,13 @@ if (in_array($do, array('newthread','newpost','editpost'))){
                 assign('cfg', $model->config)->
                 assign('do', $do)->
                 assign('forum', isset($forum)? $forum : $pcat)->
-                assign('is_subscribed', cmsUser::isSubscribed($inUser->id, 'forum', @$thread['id']))->
+                assign('is_subscribed', cmsUser::isSubscribed($inUser->id, 'forum', isset($thread['id']) ? $thread['id'] : 0))->
                 assign('thread', $thread)->
-                assign('post_content', htmlspecialchars((string)$last_post['content']))->
+                assign('post_content', htmlspecialchars((string)(is_array($last_post) && isset($last_post['content']) ? $last_post['content'] : '')))->
                 assign('is_moder', $is_forum_moder)->
                 assign('is_admin', $inUser->is_admin)->
                 assign('is_allow_attach', cmsCore::checkContentAccess($model->config['group_access']) && $is_allow_attach)->
-                assign('bb_toolbar', cmsPage::getBBCodeToolbar('message', $model->config['img_on'], 'forum', 'post', @$last_post['id']))->
+                assign('bb_toolbar', cmsPage::getBBCodeToolbar('message', $model->config['img_on'], 'forum', 'post', isset($last_post['id']) ? $last_post['id'] : 0))->
                 assign('smilies', cmsPage::getSmilesPanel('message'))->
                 display('com_forum_add.tpl');
 
@@ -462,11 +465,17 @@ if (in_array($do, array('newthread','newpost','editpost'))){
                             'thread_id' => $thread['id'],
                             'user_id' => $inUser->id,
                             'pinned' => $post_pinned,
+                            'edittimes' => 0,
                             'content' => $message_bb,
                             'content_html' => $message_html,
                             'pubdate' => date("Y-m-d H:i:s"),
                             'editdate' => date("Y-m-d H:i:s")
                         ));
+
+            if (!$post_id) {
+                cmsCore::addSessionMessage(isset($_LANG['ERROR']) ? $_LANG['ERROR'] : 'Error', 'error');
+                cmsCore::redirectBack();
+            }
 
             // Обновляем количество постов в теме
             $thread_post_count = $model->updateThreadPostCount($thread['id']);
@@ -1259,6 +1268,7 @@ if ($do=='user_activity'){
 
     $threads = array();
     $posts   = array();
+    $pagination = '';
 
     if(!$my_profile && !$inUser->is_admin){
         $model->wherePublicThreads();
