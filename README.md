@@ -1,10 +1,10 @@
 <p><img alt="InstantONE" src="logo.instantone.svg" width="240" height="48" /></p>
 
-# InstantONE 1.0.0
+# InstantONE 1.0.1
 
 **InstantONE** — система управления сайтами и сообществами: статьи, блоги, форум, фотогалерея, клубы, доска объявлений, универсальный каталог, профили пользователей, личные сообщения и комментарии.
 
-![Версия](https://img.shields.io/badge/version-1.0.0-17A398.svg)
+![Версия](https://img.shields.io/badge/version-1.0.1-17A398.svg)
 ![PHP](https://img.shields.io/badge/PHP-7.4%E2%80%938.4-blue.svg)
 [![Лицензия](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](./LICENSE)
 
@@ -30,7 +30,7 @@
 
 ## Установка
 
-1. Скачайте `InstantONE-1.0.0.zip` со страницы [релизов](https://github.com/StudiaHive/InstantONE/releases).
+1. Скачайте `InstantONE-1.0.1.zip` со страницы [релизов](https://github.com/StudiaHive/InstantONE/releases).
 2. Распакуйте содержимое папки `InstantONE/` в корень сайта вместе со скрытыми файлами `.htaccess`.
 3. Создайте базу данных в кодировке `utf8` или `utf8mb4` и пользователя для неё.
 4. Дайте веб-серверу права на запись в папки `/cache`, `/images`, `/upload` и, на время установки, `/includes`.

@@ -1,2 +1,12 @@
 # Keep files byte-for-byte as in the original InstantCMS distribution (CRLF line endings, binary assets)
 * -text
+
+# Исключение служебных и тестовых файлов из релизного архива
+/.gitattributes             export-ignore
+/.gitignore                 export-ignore
+/.github                    export-ignore
+/CHANGELOG.md               export-ignore
+/README.md                  export-ignore
+/docs                       export-ignore
+/tests                      export-ignore
+/includes/myphp/test.php    export-ignore
